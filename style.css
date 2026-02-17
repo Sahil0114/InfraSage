@@ -1,0 +1,220 @@
+/* InfraSage Hyper-Premium Enterprise Edition Styles */
+
+/* Base Imports */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* --- Root Variables: Luxury Palette --- */
+:root {
+    --bg-obsidian: #050505;
+    --bg-charcoal: #0F0F0F;
+    --bg-glass: rgba(15, 15, 15, 0.7);
+    --accent-gold: #D4AF37;
+    /* Pure Gold */
+    --accent-gold-bright: #FFD700;
+    --accent-gold-muted: rgba(212, 175, 55, 0.2);
+    --accent-gold-glow: rgba(212, 175, 55, 0.4);
+    --text-pure: #FFFFFF;
+    --text-muted: #8E8E8E;
+    --border-gold: rgba(212, 175, 55, 0.3);
+    --border-dim: rgba(255, 255, 255, 0.05);
+    --shadow-deep: 0 10px 40px rgba(0, 0, 0, 0.8);
+    --font-main: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* --- Global Overrides --- */
+.stApp {
+    background: radial-gradient(circle at top right, #1A1A1A 0%, var(--bg-obsidian) 100%);
+    font-family: var(--font-main);
+    color: var(--text-pure);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-main) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--text-pure) !important;
+}
+
+h1 {
+    font-size: 3rem !important;
+    background: linear-gradient(135deg, #FFF 0%, var(--accent-gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2rem !important;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.2));
+}
+
+/* --- Premium Sidebar --- */
+[data-testid="stSidebar"] {
+    background-color: var(--bg-charcoal) !important;
+    border-right: 1px solid var(--border-dim) !important;
+    box-shadow: 5px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+[data-testid="stSidebar"] section {
+    background-color: transparent !important;
+}
+
+/* --- Luxury Cards (Glassmorphism) --- */
+.stMetric,
+.stExpander,
+div[data-testid="stForm"] {
+    background: var(--bg-glass) !important;
+    backdrop-filter: blur(15px) !important;
+    border: 1px solid var(--border-dim) !important;
+    border-radius: 16px !important;
+    padding: 1.5rem !important;
+    box-shadow: var(--shadow-deep);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.stMetric:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-gold) !important;
+}
+
+/* --- Buttons: Gold Foil Effect --- */
+.stButton button {
+    background: linear-gradient(135deg, #1A1A1A 0%, #050505 100%) !important;
+    color: var(--accent-gold) !important;
+    border: 1px solid var(--border-gold) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 2rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+}
+
+.stButton button:hover {
+    background: linear-gradient(135deg, var(--accent-gold) 0%, #B8860B 100%) !important;
+    color: var(--bg-obsidian) !important;
+    border-color: var(--accent-gold-bright) !important;
+    box-shadow: 0 8px 25px var(--accent-gold-glow) !important;
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* Primary Button High Intensity */
+div[data-testid="stButton"] button[kind="primary"] {
+    background: linear-gradient(135deg, var(--accent-gold) 0%, #B8860B 100%) !important;
+    color: var(--bg-obsidian) !important;
+    box-shadow: 0 0 20px var(--accent-gold-muted) !important;
+}
+
+/* --- Inputs & Text Areas --- */
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox div[data-baseweb="select"] {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    color: var(--text-pure) !important;
+    border: 1px solid var(--border-dim) !important;
+    border-radius: 10px !important;
+    padding: 0.8rem !important;
+    font-size: 1rem !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: var(--accent-gold) !important;
+    background-color: rgba(255, 175, 55, 0.05) !important;
+}
+
+/* --- Tabs Styling --- */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 15px;
+    background-color: transparent !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background-color: var(--bg-charcoal) !important;
+    border: 1px solid var(--border-dim) !important;
+    border-radius: 10px 10px 0 0 !important;
+    color: var(--text-muted) !important;
+    padding: 10px 25px !important;
+    transition: all 0.3s ease !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: var(--accent-gold-muted) !important;
+    color: var(--accent-gold-bright) !important;
+    border-color: var(--accent-gold) !important;
+}
+
+/* --- Code Blocks --- */
+.stCode {
+    border-radius: 12px !important;
+    border: 1px solid var(--border-gold) !important;
+}
+
+code {
+    font-family: var(--font-mono) !important;
+    color: var(--accent-gold-bright) !important;
+}
+
+/* --- Metrics Overlay --- */
+[data-testid="stMetricDelta"] {
+    font-weight: 700 !important;
+}
+
+/* --- Scrollbar Customization --- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-gold);
+}
+
+/* --- Custom Progress Bar --- */
+.stProgress>div>div>div>div {
+    background-color: var(--accent-gold) !important;
+}
+
+/* --- Animations --- */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.element-container {
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+/* Landing Page Portal */
+.login-header {
+    margin-bottom: 2rem;
+    padding: 2rem;
+    border-bottom: 1px solid var(--border-dim);
+}
+
+.login-title {
+    font-size: 3.5rem !important;
+    font-weight: 800 !important;
+    color: var(--accent-gold) !important;
+    text-shadow: 0 0 30px var(--accent-gold-muted);
+}

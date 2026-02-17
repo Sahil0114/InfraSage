@@ -1,0 +1,16 @@
+streamlit
+jinja2
+matplotlib
+numpy
+openai
+anthropic
+google-generativeai
+boto3
+google-cloud-storage
+azure-identity
+azure-mgmt-resource
+checkov
+python-terraform
+prometheus-client
+prometheus-api-client
+grafana-api

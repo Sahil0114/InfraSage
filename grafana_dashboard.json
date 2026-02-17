@@ -1,0 +1,126 @@
+{
+    "dashboard": {
+        "title": "InfraSage DevSecOps Monitoring",
+        "tags": [
+            "infrasage",
+            "terraform",
+            "devsecops"
+        ],
+        "timezone": "browser",
+        "panels": [
+            {
+                "id": 1,
+                "title": "Infrastructure Generations",
+                "type": "graph",
+                "targets": [
+                    {
+                        "expr": "infrasage_code_generations_total",
+                        "legendFormat": "Total Generations"
+                    }
+                ],
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 0
+                }
+            },
+            {
+                "id": 2,
+                "title": "Security Scan Results",
+                "type": "graph",
+                "targets": [
+                    {
+                        "expr": "infrasage_security_findings{severity='CRITICAL'}",
+                        "legendFormat": "Critical"
+                    },
+                    {
+                        "expr": "infrasage_security_findings{severity='HIGH'}",
+                        "legendFormat": "High"
+                    },
+                    {
+                        "expr": "infrasage_security_findings{severity='MEDIUM'}",
+                        "legendFormat": "Medium"
+                    }
+                ],
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 0
+                }
+            },
+            {
+                "id": 3,
+                "title": "Drift Detection",
+                "type": "stat",
+                "targets": [
+                    {
+                        "expr": "infrasage_drift_resources_total",
+                        "legendFormat": "Drifted Resources"
+                    }
+                ],
+                "gridPos": {
+                    "h": 4,
+                    "w": 6,
+                    "x": 0,
+                    "y": 8
+                }
+            },
+            {
+                "id": 4,
+                "title": "Terraform Deployments",
+                "type": "stat",
+                "targets": [
+                    {
+                        "expr": "infrasage_terraform_deployments_total",
+                        "legendFormat": "Deployments"
+                    }
+                ],
+                "gridPos": {
+                    "h": 4,
+                    "w": 6,
+                    "x": 6,
+                    "y": 8
+                }
+            },
+            {
+                "id": 5,
+                "title": "Compliance Rate",
+                "type": "gauge",
+                "targets": [
+                    {
+                        "expr": "infrasage_compliance_rate",
+                        "legendFormat": "Compliance %"
+                    }
+                ],
+                "gridPos": {
+                    "h": 4,
+                    "w": 6,
+                    "x": 12,
+                    "y": 8
+                }
+            },
+            {
+                "id": 6,
+                "title": "Active Users",
+                "type": "stat",
+                "targets": [
+                    {
+                        "expr": "infrasage_active_users",
+                        "legendFormat": "Users"
+                    }
+                ],
+                "gridPos": {
+                    "h": 4,
+                    "w": 6,
+                    "x": 18,
+                    "y": 8
+                }
+            }
+        ],
+        "refresh": "10s",
+        "schemaVersion": 16,
+        "version": 1
+    }
+}
